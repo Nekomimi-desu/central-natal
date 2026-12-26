@@ -1,0 +1,861 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Central de Avaliação de Namorados do Papai Noel</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --red: #a83232;
+    --red-dark: #782525;
+    --green: #244c3b;
+    --green-dark: #183729;
+    --gold: #d4aa5e;
+    --cream: #f8f0df;
+    --paper: #fffaf0;
+    --text: #29392e;
+    --muted: #7e7a70;
+    --border: #e4d7bd;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* CHRISTMAS LIGHTS */
+
+.lights {
+    display: flex;
+    justify-content: space-around;
+    background: var(--green-dark);
+    padding: 10px 20px;
+    overflow: hidden;
+}
+
+.light {
+    width: 11px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 12px currentColor;
+    animation: glow 1.8s infinite alternate;
+}
+
+.light:nth-child(2n) {
+    background: #d95a4d;
+    animation-delay: .5s;
+}
+
+.light:nth-child(3n) {
+    background: #e7dfad;
+    animation-delay: 1s;
+}
+
+@keyframes glow {
+    from {
+        opacity: .55;
+        transform: scale(.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+/* TOP BAR */
+
+.topbar {
+    background: var(--red-dark);
+    color: white;
+    text-align: center;
+    padding: 13px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.topbar span {
+    color: var(--gold);
+}
+
+/* MAIN */
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 35px 24px 70px;
+}
+
+/* HEADER */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 2px solid var(--green);
+    padding-bottom: 25px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.santa-seal {
+    width: 72px;
+    height: 72px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 38px;
+    background: var(--green);
+    flex-shrink: 0;
+}
+
+.logo h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    line-height: 1.2;
+    margin: 0;
+    color: var(--green);
+}
+
+.logo p {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-top: 7px;
+}
+
+.document {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    line-height: 1.8;
+    text-align: right;
+    color: var(--muted);
+}
+
+/* HERO */
+
+.hero {
+    text-align: center;
+    padding: 55px 10px 45px;
+}
+
+.eyebrow {
+    font-family: 'DM Mono', monospace;
+    color: var(--red);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 7vw, 68px);
+    color: var(--green);
+    line-height: 1.05;
+    margin: 17px 0;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 540px;
+    margin: auto;
+}
+
+.snowflake {
+    color: var(--gold);
+    font-size: 25px;
+}
+
+/* SUBJECT */
+
+.subject {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--red);
+    padding: 27px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.inlinetitle {
+    font-weight: bold;
+}
+
+.label {
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+}
+
+.subject h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    margin: 8px 0;
+    color: var(--green);
+}
+
+.subject p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+.status {
+    background: #e6efe3;
+    color: var(--green);
+    border: 1px solid #9bb59b;
+    padding: 10px 15px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+/* SECTION TITLES */
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 38px 0 16px;
+    color: var(--red);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+}
+
+.section-title::after {
+    content: "";
+    height: 1px;
+    background: var(--border);
+    flex: 1;
+}
+
+/* STATS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.stat {
+    background: var(--green);
+    color: white;
+    padding: 25px 20px;
+    min-height: 140px;
+    text-align: center;
+    border-bottom: 4px solid var(--gold);
+}
+
+.stat .number {
+    font-family: 'Playfair Display', serif;
+    font-size: 39px;
+    color: #f0d18d;
+    margin: 10px 0;
+}
+
+.stat .description {
+    font-size: 11px;
+    color: #d6dfd3;
+}
+
+.stat .label {
+    color: #d6dfd3;
+    font-weight: bold;
+}
+
+/* FINDINGS */
+
+.report {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    padding: 25px 28px;
+}
+
+.finding {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 17px 0;
+    border-bottom: 1px dashed var(--border);
+}
+
+.finding:last-child {
+    border-bottom: none;
+}
+
+.finding strong {
+    font-size: 15px;
+    display: block;
+}
+
+.finding small {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.rating {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--green);
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.warning {
+    color: var(--red);
+}
+
+/* CLASSIFIED */
+
+.classified {
+    background: #f5e9df;
+    border-left: 4px solid var(--red);
+    padding: 22px;
+    margin-top: 20px;
+}
+
+.classified h4 {
+    color: var(--red);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin: 0 0 12px;
+}
+
+.classified p {
+    font-size: 13px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+/* SANTA'S VERDICT */
+
+.verdict {
+    background: var(--green);
+    color: white;
+    padding: 25px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.verdict-title {
+    padding-top: 10px;
+    font-weight: bold;
+}
+
+.verdict h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    margin: 8px 0;
+    color: #f0d18d;
+    padding: 30px 0;
+}
+
+.verdict p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #e1e9df;
+}
+
+/* CERTIFICATE */
+
+.certificate {
+    margin-top: 38px;
+    padding: 40px 25px;
+    text-align: center;
+    background: var(--paper);
+    border: 5px double var(--gold);
+    outline: 1px solid var(--gold);
+    outline-offset: -12px;
+    position: relative;
+}
+
+.certificate .star {
+    font-size: 27px;
+    color: var(--gold);
+    letter-spacing: 5px;
+}
+
+.certificate h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 31px;
+    color: var(--green);
+    margin: 14px 0;
+}
+
+.certificate p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.certificate .award {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    padding: 13px 22px;
+    margin-top: 15px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.signature {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 20px;
+    margin-top: 28px;
+    color: var(--green);
+}
+
+/* CHRISTMAS MESSAGE */
+
+.message {
+    margin-top: 35px;
+    text-align: center;
+    background: var(--red);
+    padding: 28px 20px;
+    color: white;
+}
+
+.message h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin: 0 0 10px;
+}
+
+.message p {
+    font-size: 16px;
+    color: #f6e9dc;
+    line-height: 1.7;
+}
+
+.gift {
+    color: var(--muted) !important;
+}
+
+.message button {
+    margin-top: 12px;
+    background: var(--gold);
+    border: none;
+    padding: 13px 22px;
+    color: var(--green-dark);
+    font-family: 'DM Mono', monospace;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 11px;
+    transition: .2s;
+}
+
+.message button:hover {
+    transform: translateY(-3px);
+    background: #f0d18d;
+}
+
+.hidden-message {
+    display: none;
+    background: var(--paper);
+    color: var(--green);
+    padding: 25px;
+    margin-top: 18px;
+    border: 2px dashed var(--gold);
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.hidden-message.show {
+    display: block;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    margin-top: 45px;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    line-height: 2;
+    letter-spacing: 1px;
+    color: var(--muted);
+}
+
+.footer .holly {
+    font-size: 24px;
+    color: var(--red);
+    margin-bottom: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 25px 15px 50px;
+    }
+
+    .document {
+        display: none;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .stat {
+        min-height: 110px;
+    }
+
+    .subject {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .finding {
+        align-items: flex-start;
+    }
+
+    .logo h1 {
+        font-size: 15px;
+    }
+
+    .santa-seal {
+        width: 58px;
+        height: 58px;
+        font-size: 30px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="lights">
+    <div class="light"></div>
+    <div class="light"></div>
+    <div class="light"></div>
+    <div class="light"></div>
+    <div class="light"></div>
+    <div class="light"></div>
+    <div class="light"></div>
+    <div class="light"></div>
+    <div class="light"></div>
+</div>
+
+<div class="topbar">
+    POLO OFICIAL DO PAPAI NOEL
+    <span> ✦ </span>
+    CENTRAL DE AVALIAÇÃO DE NAMORADOS
+    <span> ✦ </span>
+    NATAL DE 2026
+</div>
+
+<main class="container">
+
+    <header class="header">
+
+        <div class="logo">
+            <div class="santa-seal">🎅</div>
+
+            <div>
+                <h1>DEPARTAMENTO DE<br>AVALIAÇÃO DE NAMORADOS</h1>
+                <p>OFICINA DO PAPAI NOEL · POLO NORTE</p>
+            </div>
+        </div>
+
+        <div class="document">
+            FICHA Nº 001-NM<br>
+            CLASSIFICAÇÃO: CONFIDENCIAL<br>
+            STATUS: EMITIDO
+        </div>
+
+    </header>
+
+    <section class="hero">
+
+        <div class="snowflake">❄ ✦ ❄</div>
+
+        <div class="eyebrow">
+            RELATÓRIO ESPECIAL DE NATAL
+        </div>
+
+        <h2>Ele merece<br>entrar na lista dos bons?</h2>
+
+        <p>
+            Nesse Natal, um caso interessante chegou à mesa do Papai Noel: 
+            <br> a avaliação de um certo namorado...
+        </p>
+
+        <div class="snowflake">✦ ❄ ✦</div>
+
+    </section>
+
+    <section class="subject">
+
+        <div>
+            <div class="label">FICHA DE IDENTIFICAÇÃO DO AVALIADO</div>
+
+            <h3>GABRIEL AZEVEDO</h3>
+
+            <p><span class=inlinetitle>Ocupação:</span> Namorado (e papai) profissional</p>
+            <p><span class=inlinetitle>Localização:</span> Pará. Provavelmente jogando WoW</p>
+        </div>
+
+        <div class="status">
+            ● CANDIDATO VERIFICADO
+        </div>
+
+    </section>
+
+    <div class="section-title">
+        01 / RESULTADOS DA AVALIAÇÃO NATALINA
+    </div>
+
+    <section class="stats">
+
+        <div class="stat">
+            <div class="label">PONTUAÇÃO GERAL</div>
+            <div class="number">98,7%</div>
+            <div class="description">Os cálculos indicam que é simplesmente o melhor.</div>
+        </div>
+
+        <div class="stat">
+            <div class="label">CLASSIFICAÇÃO</div>
+            <div class="number">S+</div>
+            <div class="description">Categoria: namorado <s>bilauzudo</s> excepcional.</div>
+        </div>
+
+        <div class="stat">
+            <div class="label">NÍVEL DE GOSTOSURA</div>
+            <div class="number">MÁXIMO</div>
+            <div class="description">Papai Noel está com inveja.</div>
+        </div>
+
+    </section>
+
+    <div class="section-title">
+        02 / REGISTRO DE COMPORTAMENTO
+    </div>
+
+    <section class="report">
+
+        <div class="finding">
+            <div>
+                <strong>Distribuição de carinho</strong>
+                <small>Apresenta níveis irresistíveis de demonstração de afeto.</small>
+            </div>
+            <span class="rating">EXCELENTE</span>
+        </div>
+
+        <div class="finding">
+            <div>
+                <strong>Inteligência</strong>
+                <small>É um cabeçudo mas deixa a examinadora caidinha com o quão esperto ele é.</small>
+            </div>
+            <span class="rating">ACIMA DA MÉDIA</span>
+        </div>
+
+        <div class="finding">
+            <div>
+                <strong>Atividade nos joguinhos</strong>
+                <small>Quantidade de horas potencialmente preocupante...</small>
+            </div>
+            <span class="rating warning">SOB INVESTIGAÇÃO</span>
+        </div>
+
+        <div class="finding">
+            <div>
+                <strong>Charme pessoal</strong>
+                <small>Compromete a imparcialidade da examinadora.</small>
+            </div>
+            <span class="rating">EXCEPCIONAL</span>
+        </div>
+
+        <div class="finding">
+            <div>
+                <strong>Nível de safadeza</strong>
+                <small>As evidências são absolutamente incontestáveis.</small>
+            </div>
+            <span class="rating warning">ILEGAL</span>
+        </div>
+
+        <div class="finding">
+            <div>
+                <strong>Comportamento durante o ano</strong>
+                <small>...Algumas ocorrências ainda estão sendo analisadas.</small>
+            </div>
+            <span class="rating">ACEITÁVEL</span>
+        </div>
+
+    </section>
+
+    <div class="section-title">
+        03 / ANOTAÇÕES CONFIDENCIAIS DO PAPAI NOEL
+    </div>
+
+    <section class="classified">
+
+        <h4>🎄 DOCUMENTO RESTRITO — NÃO MOSTRAR AO AVALIADO</h4>
+
+        <p>
+            • O indivíduo foi observado ocupando uma quantidade
+            desproporcional dos pensamentos da examinadora.<br>
+
+            • Há suspeitas de que o indivíduo detenha a posse de
+            um (1) coração pertencente à examinadora.<br>
+
+            • Os níveis de paixão e tesão que ela sente por ele ultrapassam os limites estabelecidos
+            pelo Conselho Natalino.<br>
+
+            • É incontestável que ela gosta de tudo nele, e se apaixona cada dia mais.<br>
+
+            • Recomenda-se a continuidade do relacionamento por
+            prazo indeterminado.
+        </p>
+
+    </section>
+
+    <section class="verdict">
+
+        <div style="font-size:30px;">🎅 🎄 🎁</div>
+
+        <div class="label verdict-title" style="color:#e8d9b4;">
+            PARECER OFICIAL DO PAPAI NOEL
+        </div>
+
+        <h3>APROVADO PARA RECEBER PRESENTES!</h3>
+
+        <p>
+            Após uma análise cuidadosa do seu comportamento,
+            o candidato foi considerado suficientemente apaixonante
+            para integrar a lista dos bons desse ano.
+            A decisão foi unânime entre os duendes.
+            O Papai Noel, no entanto, solicitou uma segunda avaliação
+            devido ao nível excessivo de beleza do candidato, que pode ter influenciado a decisão.
+        </p>
+
+    </section>
+
+    <div class="section-title">
+        04 / CERTIFICADO OFICIAL DE NATAL
+    </div>
+
+    <section class="certificate">
+
+        <div class="star">✦ ★ ✦</div>
+
+        <div class="label">
+            O PAPAI NOEL CERTIFICA QUE
+        </div>
+
+        <h3>GABRIEL AZEVEDO</h3>
+
+        <p>
+            Foi aprovado na avaliação anual de namorados
+            e recebeu o título honorário de
+            <strong>Namorado Excepcional</strong>,
+            sendo oficialmente autorizado a receber <s>nudes</s> presentes e uma quantidade ilimitada de amorzinho.
+        </p>
+
+        <div class="award">
+            CERTIFICADO DE EXCELÊNCIA EM NAMORO
+        </div>
+
+        <div class="signature">
+            Com carinho, Examinadora Lana ♡
+        </div>
+
+        <p>
+            Emitido no Polo Norte em 25 de dezembro de 2026.<br>
+            Validade: por tempo indeterminado.
+        </p>
+
+    </section>
+
+    <section class="message">
+
+        <p>
+            O Papai Noel deixou uma mensagem final especial
+            para o candidato aprovado...
+        </p>
+
+        <button onclick="document.getElementById('mensagem').classList.toggle('show')">
+            ABRIR ✦
+        </button>
+
+        <div class="hidden-message" id="mensagem">
+            <h3>Feliz Natal, meu amorzinho! <3</h3>
+
+            <p class="gift">
+                Hahahaha, espero que tenha gostado da minha bobice. :3 Não achou que eu ia deixar em branco, né???
+                Toma um códigozinho pra você usar na Battle.net. Não tem muitos lugares que eu consigo te dar presente...
+                Mas espero que faça bom proveito u-u
+            </p>
+
+            <p class="gift">
+                6FDDQV3QQRJV5J33FBB5P
+            </p>
+
+            <p class="gift">
+                Te amo muito, você é meu tudinho...
+            </p>
+        </div>
+
+    </section>
+
+    <footer class="footer">
+
+        <div class="holly">🎄 ✦ 🎄</div>
+
+        OFICINA DO PAPAI NOEL · POLO NORTE<br>
+
+        TODOS OS DIREITOS RESERVADOS AOS DUENDES<br>
+
+        ESSE DOCUMENTO NÃO POSSUI VALIDADE JURÍDICA.<br>
+
+        <br>
+
+        © 2026 · CENTRAL DE AVALIAÇÃO DE NAMORADOS
+
+        <br>
+
+    </footer>
+
+</main>
+
+</body>
+</html>
